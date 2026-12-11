@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0] - 2026-12-11
+
+### Added
+
+- **RCore → Tools → Offline Mode → On / Off** (Windows only): blocks this `Unity.exe` in Windows Firewall (one admin prompt), so offline flows can be tested in Play mode while the rest of the PC stays online. The game sees "connected but no internet": `Application.internetReachability` still says reachable, and requests fail at once. The rule survives Editor restarts, and the console warns on every script reload while it is on. The Tools Hub (`Ctrl+Alt+/`) shows it as an **Offline Mode** card with the current state and a Turn On / Turn Off button, in a new **Debug** category.
+- **`RCore.EditorOffline.IsOn`** (runtime, always `false` in builds): game code checks it to skip SDKs that break on blocked connections. The Firebase desktop SDK freezes the Editor at Auth start or crashes it (`SIGSEGV` in `Firebase.AppUtil.PollCallbacks`), so skip Firebase init while it is on. Restart Unity before turning it on if Play already ran in that Editor session.
+
 ## [1.6.0] - 2026-11-26
 
 ### Changed

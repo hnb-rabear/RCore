@@ -204,6 +204,7 @@ namespace RCore.Editor.Tool
                 case "UI Tools": content = new GUIContent(EditorGUIUtility.IconContent("RectTransform Icon")); break;
                 case "Mesh": content = new GUIContent(EditorGUIUtility.IconContent("Mesh Icon")); break;
                 case "Generators": content = new GUIContent(EditorGUIUtility.IconContent("Prefab Icon")); break;
+                case "Debug": content = new GUIContent(EditorGUIUtility.IconContent("UnityEditor.ConsoleWindow")); break;
             }
 
             if (content != null && content.image != null)
